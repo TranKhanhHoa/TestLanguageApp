@@ -22,7 +22,7 @@ function getAudioContext(): AudioContext | null {
     sharedAudioCtx = new AudioCtx();
   }
   if (sharedAudioCtx.state === "suspended") {
-    sharedAudioCtx.resume().catch(() => {});
+    sharedAudioCtx.resume().catch(() => { });
   }
   return sharedAudioCtx;
 }
@@ -33,7 +33,7 @@ function getAudioContext(): AudioContext | null {
 export function playTransitionBeep(
   frequency = 880,
   durationMs = 420,
-  volume = 0.35
+  volume = 1
 ): void {
   const ctx = getAudioContext();
   if (!ctx) return;
@@ -318,7 +318,7 @@ export function playTranscriptAudio(
   } = options;
 
   if (typeof window === "undefined") {
-    return () => {};
+    return () => { };
   }
 
   onProgress?.(0, durationHintSec);
